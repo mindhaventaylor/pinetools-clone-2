@@ -1,0 +1,206 @@
+import { LucideIcon, Calculator, Palette, Type, Hash, Clock, Image, Shuffle, FileText, Code, Video } from 'lucide-react';
+
+export interface Tool {
+  id: string;
+  name: string;
+  description: string;
+  path: string;
+}
+
+export interface ToolCategory {
+  id: string;
+  name: string;
+  description: string;
+  icon: LucideIcon;
+  color: string;
+  tools: Tool[];
+}
+
+export const toolCategories: ToolCategory[] = [
+  {
+    id: 'mathematics',
+    name: 'Mathematics',
+    description: 'Mathematical calculations and conversions',
+    icon: Calculator,
+    color: 'from-blue-500 to-cyan-500',
+    tools: [
+      { id: 'calculator', name: 'Calculator', description: 'Basic mathematical operations', path: '/mathematics/calculator' },
+      { id: 'area-calculator', name: 'Area Calculator', description: 'Calculate area of various shapes', path: '/mathematics/area-calculator' },
+      { id: 'percentage', name: 'Percentage Calculator', description: 'Calculate percentages', path: '/mathematics/percentage' },
+      { id: 'rule-three-direct', name: 'Rule of Three (Direct)', description: 'Direct proportion calculator', path: '/mathematics/rule-three-direct' },
+      { id: 'rule-three-inverse', name: 'Rule of Three (Inverse)', description: 'Inverse proportion calculator', path: '/mathematics/rule-three-inverse' },
+      { id: 'trigonometric', name: 'Trigonometric Functions', description: 'Calculate sine, cosine, tangent', path: '/mathematics/trigonometric' },
+      { id: 'angle-converter', name: 'Radians & Degrees Converter', description: 'Convert between radians and degrees', path: '/mathematics/angle-converter' },
+    ],
+  },
+  {
+    id: 'colors',
+    name: 'Colors',
+    description: 'Color manipulation and generation tools',
+    icon: Palette,
+    color: 'from-pink-500 to-rose-500',
+    tools: [
+      { id: 'random', name: 'Random Color', description: 'Generate random colors', path: '/colors/random' },
+      { id: 'lighten-darken', name: 'Lighten/Darken Color', description: 'Adjust color brightness', path: '/colors/lighten-darken' },
+      { id: 'gradient', name: 'Gradient Generator', description: 'Create color gradients', path: '/colors/gradient' },
+      { id: 'invert', name: 'Invert Color', description: 'Invert color values', path: '/colors/invert' },
+      { id: 'blend', name: 'Blend Colors', description: 'Blend two colors together', path: '/colors/blend' },
+      { id: 'complementary', name: 'Complementary Colors', description: 'Find complementary colors', path: '/colors/complementary' },
+      { id: 'hex-to-rgb', name: 'Hex to RGB', description: 'Convert hex colors to RGB', path: '/colors/hex-to-rgb' },
+      { id: 'rgb-to-hex', name: 'RGB to Hex', description: 'Convert RGB to hex colors', path: '/colors/rgb-to-hex' },
+      { id: 'triad', name: 'Triad Colors', description: 'Generate triad color scheme', path: '/colors/triad' },
+      { id: 'analogous', name: 'Analogous Colors', description: 'Generate analogous color scheme', path: '/colors/analogous' },
+      { id: 'palette', name: 'Color Palette', description: 'Generate color palettes', path: '/colors/palette' },
+      { id: 'mixer', name: 'Color Mixer', description: 'Mix multiple colors', path: '/colors/mixer' },
+      { id: 'tetradic', name: 'Tetradic Colors', description: 'Generate tetradic color scheme', path: '/colors/tetradic' },
+      { id: 'split-complementary', name: 'Split Complementary', description: 'Generate split complementary scheme', path: '/colors/split-complementary' },
+      { id: 'monochromatic', name: 'Monochromatic Colors', description: 'Generate monochromatic scheme', path: '/colors/monochromatic' },
+      { id: 'square', name: 'Square Colors', description: 'Generate square color scheme', path: '/colors/square' },
+      { id: 'temperature', name: 'Color Temperature', description: 'Analyze color temperature', path: '/colors/temperature' },
+      { id: 'contrast-checker', name: 'Contrast Checker', description: 'Check color contrast ratios', path: '/colors/contrast-checker' },
+      { id: 'harmony', name: 'Color Harmony', description: 'Find harmonious colors', path: '/colors/harmony' },
+      { id: 'shades', name: 'Color Shades', description: 'Generate color shades', path: '/colors/shades' },
+    ],
+  },
+  {
+    id: 'text',
+    name: 'Text & Lists',
+    description: 'Text processing and list manipulation',
+    icon: Type,
+    color: 'from-green-500 to-emerald-500',
+    tools: [
+      { id: 'reverse-list', name: 'Reverse List', description: 'Reverse order of lines', path: '/text/reverse-list' },
+      { id: 'randomizer', name: 'List Randomizer', description: 'Randomize list order', path: '/text/randomizer' },
+      { id: 'sort-list', name: 'Sort List', description: 'Sort lines alphabetically', path: '/text/sort-list' },
+      { id: 'add-text', name: 'Add Text to Lines', description: 'Add prefix/suffix to lines', path: '/text/add-text' },
+      { id: 'remove-whitespace', name: 'Remove Extra Whitespaces', description: 'Clean up whitespace', path: '/text/remove-whitespace' },
+      { id: 'tabs-spaces', name: 'Tabs/Spaces Converter', description: 'Convert between tabs and spaces', path: '/text/tabs-spaces' },
+      { id: 'remove-breaks', name: 'Remove Line Breaks', description: 'Remove line breaks', path: '/text/remove-breaks' },
+      { id: 'count-lines', name: 'Count Lines', description: 'Count lines in text', path: '/text/count-lines' },
+      { id: 'count-words', name: 'Count Words', description: 'Count words in text', path: '/text/count-words' },
+      { id: 'count-letters', name: 'Count Letters', description: 'Count letters in text', path: '/text/count-letters' },
+      { id: 'filter-lines', name: 'Filter Lines', description: 'Filter lines by pattern', path: '/text/filter-lines' },
+      { id: 'repeat-text', name: 'Repeat Text', description: 'Repeat text multiple times', path: '/text/repeat-text' },
+      { id: 'find-replace', name: 'Find and Replace', description: 'Find and replace text', path: '/text/find-replace' },
+      { id: 'case-converter', name: 'Case Converter', description: 'Convert text case', path: '/text/case-converter' },
+      { id: 'remove-duplicates', name: 'Remove Duplicate Lines', description: 'Remove duplicate lines', path: '/text/remove-duplicates' },
+    ],
+  },
+  {
+    id: 'numbers',
+    name: 'Numbers',
+    description: 'Number processing and conversions',
+    icon: Hash,
+    color: 'from-yellow-500 to-orange-500',
+    tools: [
+      { id: 'generate-list', name: 'Generate Number List', description: 'Generate list of numbers', path: '/numbers/generate-list' },
+      { id: 'filter', name: 'Filter Numbers', description: 'Filter numbers by criteria', path: '/numbers/filter' },
+      { id: 'sort', name: 'Sort Numbers', description: 'Sort numbers', path: '/numbers/sort' },
+      { id: 'min-max', name: 'Min/Max of List', description: 'Find minimum and maximum', path: '/numbers/min-max' },
+      { id: 'average', name: 'Average of List', description: 'Calculate average', path: '/numbers/average' },
+      { id: 'base-converter', name: 'Number Base Converter', description: 'Convert between number bases', path: '/numbers/base-converter' },
+      { id: 'binary', name: 'Binary Converter', description: 'Convert to/from binary', path: '/numbers/binary' },
+      { id: 'hexadecimal', name: 'Hexadecimal Converter', description: 'Convert to/from hexadecimal', path: '/numbers/hexadecimal' },
+      { id: 'roman', name: 'Roman Numerals', description: 'Convert to/from Roman numerals', path: '/numbers/roman' },
+    ],
+  },
+  {
+    id: 'datetime',
+    name: 'Date & Time',
+    description: 'Date and time calculations',
+    icon: Clock,
+    color: 'from-purple-500 to-pink-500',
+    tools: [
+      { id: 'difference', name: 'Date/Time Difference', description: 'Calculate time between dates', path: '/datetime/difference' },
+      { id: 'add-date', name: 'Add to Date', description: 'Add time to a date', path: '/datetime/add-date' },
+      { id: 'subtract-date', name: 'Subtract from Date', description: 'Subtract time from date', path: '/datetime/subtract-date' },
+      { id: 'timer', name: 'Timer', description: 'Countdown timer', path: '/datetime/timer' },
+      { id: 'stopwatch', name: 'Stopwatch', description: 'Stopwatch timer', path: '/datetime/stopwatch' },
+      { id: 'unix-to-date', name: 'Unix to Date', description: 'Convert Unix timestamp to date', path: '/datetime/unix-to-date' },
+      { id: 'date-to-unix', name: 'Date to Unix', description: 'Convert date to Unix timestamp', path: '/datetime/date-to-unix' },
+    ],
+  },
+  {
+    id: 'images',
+    name: 'Images',
+    description: 'Image manipulation and processing',
+    icon: Image,
+    color: 'from-indigo-500 to-purple-500',
+    tools: [
+      { id: 'invert-colors', name: 'Invert Colors', description: 'Invert image colors', path: '/images/invert-colors' },
+      { id: 'flip', name: 'Flip Image', description: 'Flip image horizontally/vertically', path: '/images/flip' },
+      { id: 'brightness', name: 'Adjust Brightness', description: 'Change image brightness', path: '/images/brightness' },
+      { id: 'contrast', name: 'Adjust Contrast', description: 'Change image contrast', path: '/images/contrast' },
+      { id: 'grayscale', name: 'Grayscale', description: 'Convert to grayscale', path: '/images/grayscale' },
+      { id: 'saturation', name: 'Adjust Saturation', description: 'Change image saturation', path: '/images/saturation' },
+      { id: 'sepia', name: 'Sepia Effect', description: 'Apply sepia tone', path: '/images/sepia' },
+      { id: 'blur', name: 'Blur Image', description: 'Apply blur effect', path: '/images/blur' },
+      { id: 'sharpen', name: 'Sharpen Image', description: 'Sharpen image', path: '/images/sharpen' },
+      { id: 'crop', name: 'Crop Image', description: 'Crop image', path: '/images/crop' },
+      { id: 'resize', name: 'Resize Image', description: 'Resize image', path: '/images/resize' },
+      { id: 'rotate', name: 'Rotate Image', description: 'Rotate image', path: '/images/rotate' },
+      { id: 'color-picker', name: 'Color Picker', description: 'Pick colors from image', path: '/images/color-picker' },
+      { id: 'get-colors', name: 'Get Colors', description: 'Extract color palette', path: '/images/get-colors' },
+    ],
+  },
+  {
+    id: 'randomness',
+    name: 'Randomness',
+    description: 'Random generation tools',
+    icon: Shuffle,
+    color: 'from-cyan-500 to-blue-500',
+    tools: [
+      { id: 'number', name: 'Random Number', description: 'Generate random numbers', path: '/randomness/number' },
+      { id: 'coin-flip', name: 'Coin Flipper', description: 'Flip a coin', path: '/randomness/coin-flip' },
+      { id: 'dice', name: 'Dice Roller', description: 'Roll dice', path: '/randomness/dice' },
+      { id: 'gaussian', name: 'Gaussian Random Number', description: 'Generate Gaussian distributed numbers', path: '/randomness/gaussian' },
+      { id: 'password', name: 'Password Generator', description: 'Generate secure passwords', path: '/randomness/password' },
+      { id: 'string', name: 'Random String', description: 'Generate random strings', path: '/randomness/string' },
+      { id: 'list', name: 'List Randomizer', description: 'Randomize list order', path: '/randomness/list' },
+      { id: 'color', name: 'Random Color', description: 'Generate random colors', path: '/randomness/color' },
+    ],
+  },
+  {
+    id: 'files',
+    name: 'Files',
+    description: 'File manipulation tools',
+    icon: FileText,
+    color: 'from-red-500 to-pink-500',
+    tools: [
+      { id: 'split', name: 'Split Files', description: 'Split large files', path: '/files/split' },
+      { id: 'join', name: 'Join Files', description: 'Join split files', path: '/files/join' },
+      { id: 'base64-encode', name: 'Base64 Encode', description: 'Encode to Base64', path: '/files/base64-encode' },
+      { id: 'base64-decode', name: 'Base64 Decode', description: 'Decode from Base64', path: '/files/base64-decode' },
+    ],
+  },
+  {
+    id: 'programming',
+    name: 'Programming',
+    description: 'Developer tools and utilities',
+    icon: Code,
+    color: 'from-violet-500 to-purple-500',
+    tools: [
+      { id: 'syntax-highlighter', name: 'Syntax Highlighter', description: 'Highlight code syntax', path: '/programming/syntax-highlighter' },
+      { id: 'css-inliner', name: 'CSS Inliner', description: 'Inline CSS styles', path: '/programming/css-inliner' },
+      { id: 'json-formatter', name: 'JSON Formatter', description: 'Format JSON', path: '/programming/json-formatter' },
+      { id: 'beautifier', name: 'Code Beautifier', description: 'Beautify HTML/CSS/JS', path: '/programming/beautifier' },
+      { id: 'diff', name: 'Diff/Compare', description: 'Compare files', path: '/programming/diff' },
+    ],
+  },
+  {
+    id: 'video',
+    name: 'Video Tools',
+    description: 'Video recording and processing',
+    icon: Video,
+    color: 'from-orange-500 to-red-500',
+    tools: [
+      { id: 'screen-recorder', name: 'Screen Recorder', description: 'Record your screen', path: '/video/screen-recorder' },
+      { id: 'video-compress', name: 'Video Compression', description: 'Compress video files', path: '/video/compress' },
+      { id: 'video-crop', name: 'Video Cropping', description: 'Crop video files', path: '/video/crop' },
+      { id: 'video-trim', name: 'Video Trimming', description: 'Trim video clips', path: '/video/trim' },
+      { id: 'video-merge', name: 'Video Merging', description: 'Merge multiple videos', path: '/video/merge' },
+      { id: 'video-convert', name: 'Video Conversion', description: 'Convert video formats', path: '/video/convert' },
+      { id: 'video-rotate', name: 'Video Rotation', description: 'Rotate video orientation', path: '/video/rotate' },
+    ],
+  },
+];
